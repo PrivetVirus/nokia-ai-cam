@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "name": "AI Камера",
+  "description": "Снимок и отправка в ИИ по одной кнопке",
+  "launch_path": "/index.html",
+  "type": "privileged",
+  "origin": "app://nokia-ai-cam.local",
+  "icons": {
+    "56": "/icons/icon-56.png",
+    "112": "/icons/icon-112.png"
+  },
+  "developer": {
+    "name": "Local Build",
+    "url": "https://localhost"
+  },
+  "permissions": {
+    "camera": {
+      "description": "Нужна для съёмки фото по нажатию одной кнопки"
+    },
+    "video-capture": {
+      "description": "Резервный доступ к камере через getUserMedia"
+    },
+    "systemXHR": {
+      "description": "Отправка фото на внешний API или сервер без CORS"
+    }
+  },
+  "default_locale": "ru",
+  "locales": {
+    "ru": {
+      "name": "AI Камера",
+      "description": "Снимок и отправка в ИИ по одной кнопке"
+    },
+    "en-US": {
+      "name": "AI Cam",
+      "description": "One-key camera capture to AI"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b0f14">
+  <title>AI Камера</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div id="topbar-left">
+        <span id="preset-badge">РЕШИ</span>
+        <span id="zoom-badge" class="badge badge-dim hidden">1.0×</span>
+        <span id="batch-badge" class="badge badge-batch hidden">+0</span>
+      </div>
+      <div id="topbar-right">
+        <span id="flash-badge" class="badge badge-dim">⚡ ВЫКЛ</span>
+        <span id="mode-badge" class="badge badge-demo">DEMO</span>
+      </div>
+    </header>
+
+    <main id="content">
+      <!-- Screen 1: Camera Viewfinder -->
+      <section id="screen-camera" class="screen screen-active">
+        <div id="viewfinder-wrap">
+          <video id="viewfinder" autoplay muted></video>
+          <div id="camera-placeholder" class="hidden">
+            <div class="ph-icon">[ ]</div>
+            <div id="camera-placeholder-text">Запуск камеры...</div>
+          </div>
+          <div id="reticle">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+          </div>
+          <div id="hint-strip">OK решить · * +кадр · ↑↓ зум · # свет</div>
+          <div id="shutter-flash" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Capture & AI Result -->
+      <section id="screen-result" class="screen">
+        <div id="result-header">
+          <img id="result-thumb" alt="Фото">
+          <div id="result-meta">
+            <div id="result-status" class="status-pill status-wait">Съёмка...</div>
+            <div id="result-info"></div>
+            <div id="result-preset"></div>
+          </div>
+        </div>
+        <div id="result-body" tabindex="-1">
+          <div id="result-text"></div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Settings -->
+      <section id="screen-settings" class="screen">
+        <div id="settings-list"></div>
+      </section>
+
+      <!-- Inline Toast -->
+      <div id="toast" class="hidden"></div>
+    </main>
+
+    <footer id="softkeys">
+      <div id="sk-left" class="sk sk-left">Настр.</div>
+      <div id="sk-center" class="sk sk-center">РЕШИТЬ</div>
+      <div id="sk-right" class="sk sk-right">История</div>
+    </footer>
+  </div>
+
+  <!-- Inline Editor Overlay for Settings -->
+  <div id="editor-overlay" class="hidden">
+    <div id="editor-box">
+      <div id="editor-title">Параметр</div>
+      <input id="editor-input" type="text" autocomplete="off">
+      <div id="editor-hint">OK — готово · Вправо — отмена</div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

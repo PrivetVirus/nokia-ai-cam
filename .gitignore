@@ -1,0 +1,14 @@
+# Local secrets / API keys (NEVER commit!)
+config.json
+.env
+*.env
+
+# Built packages (contain local config.json with API key!)
+dist/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
